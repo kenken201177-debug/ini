@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#E9E0CF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<title>Aku untuk Kakak</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--krem:#E9E0CF;--gading:#FBF7EC;--cokelat:#B89B7A;--tinta:#4A3F35;--abu:#776F64;--hijau:#66745C}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--krem);color:var(--tinta);font:16px/1.6 Lora,Georgia,serif;min-height:100vh;overflow-x:hidden}
+/* butiran film */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:430px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(90px + env(safe-area-inset-bottom))}
+.atas{display:flex;justify-content:space-between;font:500 19px Caveat,cursive;color:var(--abu)}
+.adegan{animation:muncul .9s ease both}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}}
+.kertas{position:relative;margin-top:34px;padding:42px 22px 28px;background:var(--gading) repeating-linear-gradient(transparent 0 31px,rgba(102,116,92,.13) 31px 32px);box-shadow:0 14px 30px rgba(74,63,53,.18);transform:rotate(-.6deg)}
+.selotip{position:absolute;top:-13px;left:50%;width:108px;height:28px;margin-left:-54px;background:rgba(184,155,122,.55);transform:rotate(3deg)}
+h1{font:700 39px/1.05 Caveat,cursive;margin-bottom:14px}
+.pesan{font-style:italic;margin-bottom:22px}
+fieldset{border:0}
+.lagu{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 14px;margin-bottom:10px;border:1px dashed var(--cokelat);background:var(--gading);cursor:pointer;transition:transform .2s,background .3s}
+.lagu:active{transform:scale(.97)}
+.lagu input{accent-color:var(--hijau);width:20px;height:20px;flex:none}
+.lagu:has(input:checked){background:#E3E5D6;border:1px solid var(--hijau);transform:rotate(.7deg)}
+.lagu b{display:block;font:700 23px/1.1 Caveat,cursive}
+.lagu small{color:var(--abu)}
+button{min-height:52px;border:0;border-radius:3px;background:var(--hijau);color:var(--gading);font:700 24px Caveat,cursive;cursor:pointer;touch-action:manipulation;transition:transform .15s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+#mulai{width:100%;margin-top:14px;animation:muncul .5s both}
+#jeda{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 20px;z-index:2}
+#status{margin-top:16px;font-size:14px;color:var(--abu);text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kertas h2{font:700 34px/1.1 Caveat,cursive;margin-bottom:14px}
+.kertas p{margin-bottom:16px;white-space:pre-line}
+.lebar{display:block;width:100%;margin-top:12px;padding:12px 16px;text-align:center;text-decoration:none}
+.opsi{background:var(--gading);color:var(--tinta);border:1px dashed var(--cokelat);font-size:22px}
+a.lebar{background:var(--hijau);color:var(--gading);font:700 24px Caveat,cursive;border-radius:3px}
+.polaroid{background:#fff;padding:10px 10px 14px;margin:0 6px 22px;box-shadow:0 8px 18px rgba(74,63,53,.22);transform:rotate(2deg);text-align:center;font:500 21px Caveat,cursive}
+.polaroid img,.kosong{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.kosong{display:grid;place-items:center;background:#D8D2C6;color:var(--abu);margin-bottom:8px}
+.surat{font:500 23px/32px Caveat,cursive}
+textarea{width:100%;min-height:128px;margin:6px 0 16px;padding:10px;border:1px solid var(--cokelat);background:#fff8;color:var(--tinta);font:16px/1.6 Lora,serif}
+</style>
+</head>
+<body>
+<main>
+  <div class="atas"><span>jurnal kecil, 2027</span><span id="progres">01 dari 12</span></div>
+
+  <!-- ADEGAN 01 -->
+  <section class="adegan" data-no="1">
+    <div class="kertas">
+      <span class="selotip"></span>
+      <h1>Aku untuk Kakak</h1>
+      <p class="pesan">"Sebelum mulai, pilih dulu lagu yang ingin menemani perjalanan kecil ini."</p>
+      <fieldset id="daftar"></fieldset>
+      <button id="mulai" type="button" hidden>Ayo Mulai</button>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="adegan" id="lanjutan" hidden></section>
+  <div id="pemutar" style="margin-top:28px;display:flex;justify-content:center"></div>
+</main>
+<button id="jeda" type="button" hidden>Jeda lagu</button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+/* ========= GANTI ISI DI SINI =========
+   Teks di antara tanda ` ` boleh beberapa baris. */
+const KAKAK = {
+  kenaya: {
+    nama: "Kenaya",
+    foto: "kenaya.jpg",        // contoh: "kenaya.jpg"
+    keterangan: "Kakak pertamaku, si baik hati tukang traktir",
+    kenangan: `Kalau ingat Kak Kenaya, yang kebayang itu jajan. Dijajanin, ditraktir ini-itu, dan Kakak nggak pernah pelit sama adik yang satu ini.
+
+Mungkin buat Kakak itu hal biasa. Buat aku, itu cara Kakak bilang sayang tanpa harus ngomong.`,
+    surat: `Halo, Kak Kenaya!
+
+Aku sengaja membuat website ini sedikit rumit, lho. Soalnya, kalau ngomong langsung kayaknya nggak akan ada habisnya. Pasti ujung-ujungnya malah ketawa terus, sampai lupa mau ngomong apa. Wkwk.
+
+Aku cuma mau mengucapkan Happy New Year!
+
+Di tahun yang baru ini, semoga Kakak bisa menjadi pribadi yang lebih baik dari tahun sebelumnya. Semoga segala hal baik yang belum sempat Kakak dapatkan tahun kemarin, bisa datang satu per satu di tahun ini.
+
+Aku juga sadar, sebagai adik, pasti ada banyak salahku ke Kakak. Entah dari perkataan, sikap, atau tingkahku yang terkadang mungkin bikin Kakak kesal. Jadi, aku mau minta maaf, ya, Kak. Mohon dimaafin juga segala salah dan khilafku.
+
+Terima kasih banyak karena selama ini Kakak sudah sering jajanin aku, traktir ini-itu, dan nggak pelit berbagi rezeki sama adikmu yang satu ini. Hal-hal kecil seperti itu mungkin terlihat sederhana, tapi buat aku tetap berarti. Semoga setiap kebaikan yang Kakak berikan kembali kepada Kakak dalam bentuk rezeki yang jauh lebih besar.
+
+Semoga Allah selalu mempermudah langkah Kakak, melancarkan rezeki, mendekatkan jodoh terbaik, serta mempertemukan Kakak dengan takdir-takdir baik yang sudah Allah siapkan. Semoga hidayah, rahmat, dan perlindungan Allah selalu menyertai Kakak, di mana pun Kakak berada dan dalam keadaan apa pun.
+
+Terakhir, makasih ya, Kak, sudah mau menjadi kakak yang baik buat gwehh. Mungkin aku nggak selalu bisa mengungkapkan rasa terima kasih secara langsung, tapi aku bersyukur punya Kakak seperti Kakak.
+
+Semoga tahun ini menjadi tahun yang lebih indah, lebih tenang, dan penuh kebahagiaan buat Kakak.
+
+Jangan berubah jadi orang lain, cukup terus bertumbuh menjadi versi terbaik dari diri Kakak sendiri.
+
+Byenyeee, Kak Kenaya! ❤️`,
+    harapan: `Semoga tangan Kakak yang suka berbagi itu selalu diisi lagi sama Allah, berkali-kali lipat. Dan suatu hari, gantian aku yang traktir Kakak.`,
+    formulir: "",    // tautan panjang Google Forms
+    kode: []         // opsional: ["entry.111","entry.222"]
+  },
+  khansa: {
+    nama: "Khansa",
+    foto: "khansa.jpg",
+    keterangan: "Kakak keduaku, teman tumbuh dari dulu",
+    kenangan: `Kita tumbuh di rumah yang sama, sama Ayah dan Bunda yang sama. Hari-hari yang dulu terasa biasa banget, sekarang ternyata bisa dikangenin.
+
+Waktu jalan cepat, Kak. Makanya aku mau simpan cerita ini, sebelum kita sama-sama sibuk.`,
+    surat: `Selamat Tahun Baru, Kak Khansa!
+
+Aku sebagai adik Kakak, selalu mendoakan yang terbaik untuk Kakak. Di tahun yang baru ini, semoga segala hal baik selalu datang menghampiri Kakak, dan semoga apa pun yang sedang Kakak perjuangkan bisa menemukan jalan terbaiknya.
+
+Aku juga mau minta maaf. Mungkin selama tahun kemarin ada perilaku, perbuatan, atau perkataanku yang kurang berkenan di hati Kakak. Entah yang aku sadari maupun yang mungkin tanpa sengaja aku lakukan. Semoga Kakak berkenan memaafkan semua salahku, ya.
+
+Semoga ke depannya kita bisa menjadi saudara yang lebih dewasa, bukan hanya dalam usia, tetapi juga dalam cara berpikir, bersikap, dan memahami satu sama lain.
+
+Nggak terasa, ya, sudah selama ini kita menjadi kakak dan adik. Waktu ternyata berjalan begitu cepat. Ayah yang semakin menua, Bunda yang semakin sering lupa, semuanya seolah menjadi saksi bisu bahwa waktu terus berjalan dan perlahan mengubah banyak hal. Dari situ aku sadar, ternyata banyak momen yang dulu terasa biasa saja, suatu saat bisa menjadi kenangan yang sangat berharga.
+
+Karena itu, aku berharap semoga di tahun yang baru ini Kakak selalu diberikan kesehatan, umur yang panjang, karier yang semakin diluruskan dan dimudahkan jalannya, serta mental yang semakin kuat dalam menghadapi apa pun. Semoga Allah selalu memberikan kabar-kabar bahagia, mengganti setiap lelah dengan kebahagiaan, dan mempertemukan Kakak dengan banyak alasan untuk bersyukur.
+
+Semoga langkah Kakak selalu diarahkan menuju hal-hal baik. Jangan pernah merasa sendirian dalam menghadapi perjalanan hidup, karena Kakak tetap punya keluarga yang menyayangi dan mendoakan Kakak.
+
+Terima kasih sudah mau menjadi kakakku selama ini. Mungkin aku nggak selalu bisa menunjukkan rasa sayang atau mengucapkan terima kasih secara langsung, tetapi aku bersyukur bisa tumbuh bersama Kakak sebagai bagian dari keluarga ini.
+
+Semoga kita masih diberi banyak waktu untuk menciptakan cerita-cerita baru bersama Ayah dan Bunda.
+
+Byebyeee, Kak Khansa! ❤️`,
+    harapan: `Semoga Kakak selalu kuat, tapi nggak harus pura-pura kuat terus. Kalau capek, ingat ada rumah buat pulang.`,
+    formulir: "",
+    kode: []
+  }
+};
+const GAMBAR_QR = "";   // contoh: "gopay.jpg"
+/* ===================================== */
+
+/* ========= GANTI LAGU DI SINI =========
+   berkas: nama file mp3 yang diunggah di sebelah index.html,
+   misalnya "lagu1.mp3". Kalau kosong, diputar nada contoh. */
+const LAGU = [
+  { judul: "Honey Bee", ket: "manis dan ceria", youtube: "XezOkkUM--w", berkas: "", nada: [262,330,392,494,392,330] },
+  { judul: "Bahagia Lagi", ket: "buat semangat baru", youtube: "rouojv6Xu8Q", berkas: "", nada: [220,262,330,392,330,262] },
+  { judul: "Sampai Jadi Debu", ket: "pelan dan bikin haru", youtube: "8qfift1J6c8", berkas: "", nada: [294,370,440,587,440,370] }
+];
+/* ====================================== */
+
+const $ = s => document.querySelector(s);
+const audio = $("#audio"), mulai = $("#mulai"), jeda = $("#jeda"), status = $("#status");
+let yt = null, pilihan = null, ctx = null, jalan = false, pakaiNada = false;
+
+$("#daftar").innerHTML = [...LAGU, { judul: "Tanpa musik", ket: "baca dalam hening" }]
+  .map((l, i) => `<label class="lagu"><input type="radio" name="lagu" value="${i}"><span><b>${l.judul}</b><small>${l.ket}</small></span></label>`).join("");
+
+$("#daftar").addEventListener("change", e => {
+  pilihan = Number(e.target.value);
+  mulai.hidden = false;
+});
+
+// Nada contoh, dibuat langsung oleh browser
+function putarNada(nada) {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume();
+  let waktu = ctx.currentTime + .1, i = 0;
+  setInterval(() => {
+    while (waktu < ctx.currentTime + 1.5) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = nada[i++ % nada.length];
+      g.gain.setValueAtTime(0, waktu);
+      g.gain.linearRampToValueAtTime(.09, waktu + .05);
+      g.gain.exponentialRampToValueAtTime(.001, waktu + 1.6);
+      o.connect(g).connect(ctx.destination);
+      o.start(waktu); o.stop(waktu + 1.7);
+      waktu += .65;
+    }
+  }, 250);
+}
+
+function aturTombol(aktif) {
+  jalan = aktif;
+  jeda.textContent = aktif ? "Jeda lagu" : "Lanjutkan lagu";
+}
+
+mulai.addEventListener("click", async () => {
+  mulai.hidden = true;
+  $("#daftar").disabled = true;
+  const l = LAGU[pilihan];
+  if (!l) {
+    tampil(2);
+    return;
+  }
+  try {
+    if (l.youtube) {
+      yt = document.createElement("iframe");
+      yt.src = `https://www.youtube.com/embed/${l.youtube}?autoplay=1&loop=1&playlist=${l.youtube}&playsinline=1&enablejsapi=1`;
+      yt.width = 240; yt.height = 200; yt.title = l.judul; yt.allow = "autoplay; encrypted-media";
+      yt.referrerPolicy = "strict-origin-when-cross-origin"; yt.style.border = "0";
+      $("#pemutar").append(yt);
+    }
+    else try { if (!l.berkas) throw 0; audio.src = l.berkas; await audio.play(); }
+    catch (x) { pakaiNada = true; putarNada(l.nada); } // file belum ada: pakai nada contoh
+    jeda.hidden = false;
+    aturTombol(true);
+    tampil(2);
+  } catch (e) {
+    status.textContent = "Lagunya belum bisa diputar. Cek nama berkasnya, atau pilih yang lain.";
+    mulai.hidden = false;
+    $("#daftar").disabled = false;
+  }
+});
+
+jeda.addEventListener("click", () => {
+  if (yt) yt.contentWindow.postMessage(JSON.stringify({ event: "command", func: jalan ? "pauseVideo" : "playVideo", args: "" }), "*");
+  else if (pakaiNada) jalan ? ctx.suspend() : ctx.resume();
+  else jalan ? audio.pause() : audio.play();
+  aturTombol(!jalan);
+});
+
+/* ---------- Adegan 02-12 ---------- */
+let kakak = null, nomor = 1;
+const wadah = $("#lanjutan");
+const tombol = (t = "Lanjut") => `<button type="button" class="lebar" data-aksi="lanjut">${t}</button>`;
+const TANYA = ["Apa harapan kakak untuk diri sendiri di tahun 2027?", "Apa harapan kakak untuk adik kecilnya di masa depan?"];
+const JAWAB = [
+  ["Penting banget, tanpa kakak adik bingung", "Nah, itu tahu. Siapa lagi yang mau adik repotin?"],
+  ["Lumayan, asal adik nggak nyebelin", "Waduh. Berarti pentingnya cuma pas adik lagi tidur, ya?"],
+  ["Sepenting colokan pas baterai 1%", "Tepat sekali. Dicarinya panik, adanya bikin tenang."]
+];
+
+const ISI = {
+  2: () => `<h2>Sebelum kita mulai</h2><p>"Sebentar, jangan buru-buru. Ada sesuatu yang ingin aku sampaikan sebelum tahun ini benar-benar berganti."</p>${tombol()}`,
+  3: () => `<h2>Kenapa aku bikin ini?</h2><p>Soalnya ucapan "selamat tahun baru" di grup itu gampang banget tenggelam. Ketimpa stiker, lagi.
+
+Jadi aku bikin sesuatu yang beda, khusus buat kakak berdua. Ada hal-hal yang susah aku omongin langsung, takut keburu diketawain.
+
+Dibaca pelan-pelan, ya. Bikinnya pakai niat, lho.</p>${tombol()}`,
+  4: () => `<h2>Satu pertanyaan kecil</h2><p>"Menurut kakak, seberapa penting kakak buat adik?"</p>${JAWAB.map((j, i) => `<button type="button" class="lebar opsi" data-aksi="jawab" data-i="${i}">${j[0]}</button>`).join("")}<p id="balasan" role="status" style="margin-top:16px"></p><div id="terus" hidden>${tombol()}</div>`,
+  5: () => `<h2>Siapa yang lagi baca?</h2>${Object.keys(KAKAK).map(k => `<button type="button" class="lebar" data-aksi="pilih" data-k="${k}" style="min-height:96px;font-size:34px">${KAKAK[k].nama}</button>`).join("")}`,
+  6: () => `<h2>Sedikit kenangan, Kak ${kakak.nama}</h2><figure class="polaroid">${kakak.foto ? `<img src="${kakak.foto}" alt="Foto ${kakak.nama}">` : `<span class="kosong">tempat foto</span>`}<figcaption>${kakak.keterangan}</figcaption></figure><p>${kakak.kenangan}</p>${tombol()}`,
+  7: () => `<h2>Ada yang ingin kusampaikan</h2><div class="surat"><p>${kakak.surat}</p><p>Dari adikmu.</p></div>${tombol()}`,
+  8: () => `<h2>Harapanku untuk Kak ${kakak.nama}</h2><p>Semoga rezeki kakak makin lancar.
+
+Semoga kakak selalu sehat dan panjang umur.
+
+Semoga segala urusan kakak dipermudah.
+
+Semoga kakak dipertemukan dengan orang yang tepat.
+
+Semoga hidup kakak ke depannya makin baik dan bahagia.</p><p>${kakak.harapan}</p><p><i>Aamiin. Yang ini aku serius.</i></p>${tombol()}`,
+  9: () => `<h2>Sekarang giliran kakak</h2>${kakak.formulir
+    ? (kakak.kode.length === 2 ? TANYA.map((t, i) => `<label for="j${i}">${t}</label><textarea id="j${i}"></textarea>`).join("") : `<p>${TANYA.join("\n\n")}</p>`)
+      + `<p><small>Tombol di bawah membuka Google Forms. Jawaban baru terkirim setelah kakak menekan tombol kirim di sana.</small></p><a class="lebar" id="kirim" href="${kakak.formulir}" target="_blank" rel="noopener noreferrer">Buka formulir</a>`
+    : `<p>${TANYA.join("\n\n")}</p><p><small>Formulirnya belum dipasang.</small></p>`}${tombol()}`,
+  10: () => `<h2>Ada sedikit rahasia</h2><p>"Sebetulnya masih ada satu hal kecil yang belum aku tunjukkan."</p><button type="button" class="lebar" data-aksi="rahasia">Buka Rahasianya</button><div id="qr" hidden><figure class="polaroid">${GAMBAR_QR ? `<img src="${GAMBAR_QR}" alt="QR GoPay" style="object-fit:contain">` : `<span class="kosong">tempat QR GoPay</span>`}</figure><p>"QR ini untuk adik terganteng yang akan mendoakan kakak-kakak semua tambah sukses."</p><p><i>"Nominal bebas, doa tetap maksimal."</i></p><p><small>Nggak wajib sama sekali, kok.</small></p></div>${tombol()}`,
+  11: () => `<h2>Untuk keluarga kita</h2><p>Semoga keluarga kita selalu diberi kesehatan dan kebahagiaan.
+
+Semoga rumah tetap jadi tempat pulang yang hangat. Sesibuk apa pun nanti, semoga kita tetap saling kabar, saling dukung, dan saling mendoakan.</p>${tombol()}`,
+  12: () => `<h2>Satu hal terakhir</h2><p>"Terima kasih sudah menjadi bagian penting dalam hidupku. Semoga tahun 2027 membawa banyak hal baik untuk kita semua."</p><p>Semoga rezeki kita dilapangkan, badan kita disehatkan, hati kita dibahagiakan, dan masa depan kita dimudahkan. Aamiin.</p><p class="surat">P.S. Jangan lupa adikmu yang paling ganteng ini.</p><button type="button" class="lebar" data-aksi="ulang">Kembali ke halaman awal</button>`
+};
+
+function tampil(n) {
+  nomor = n;
+  $('[data-no="1"]').hidden = true;
+  wadah.hidden = false;
+  wadah.innerHTML = `<div class="kertas"><span class="selotip"></span>${ISI[n]()}</div>`;
+  wadah.style.animation = "none"; void wadah.offsetWidth; wadah.style.animation = "";
+  $("#progres").textContent = `${String(n).padStart(2, "0")} dari 12`;
+  scrollTo(0, 0);
+}
+
+wadah.addEventListener("click", e => {
+  const b = e.target.closest("[data-aksi]");
+  if (!b) return;
+  const a = b.dataset.aksi;
+  if (a === "lanjut") tampil(nomor + 1);
+  if (a === "jawab") { $("#balasan").textContent = JAWAB[b.dataset.i][1]; $("#terus").hidden = false; }
+  if (a === "pilih") { kakak = KAKAK[b.dataset.k]; tampil(6); }
+  if (a === "rahasia") { $("#qr").hidden = false; b.hidden = true; }
+  if (a === "ulang") location.reload();
+});
+
+wadah.addEventListener("input", () => {
+  if (!kakak || kakak.kode.length !== 2 || !$("#kirim")) return;
+  const u = new URL(kakak.formulir);
+  u.searchParams.set("usp", "pp_url");
+  kakak.kode.forEach((k, i) => u.searchParams.set(k, $("#j" + i).value));
+  $("#kirim").href = u.href;
+});
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
