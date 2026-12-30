@@ -79,10 +79,8 @@ const KAKAK = {
   kenaya: {
     nama: "Kenaya",
     foto: "kenaya.jpg",        // contoh: "kenaya.jpg"
-    keterangan: "Kakak pertamaku, si baik hati tukang traktir",
-    kenangan: `Kalau ingat Kak Kenaya, yang kebayang itu jajan. Dijajanin, ditraktir ini-itu, dan Kakak nggak pernah pelit sama adik yang satu ini.
-
-Mungkin buat Kakak itu hal biasa. Buat aku, itu cara Kakak bilang sayang tanpa harus ngomong.`,
+    keterangan: "",
+    kenangan: `Ini Kakak pertama kali denger pengumuman, alhamdulillah bisa menjadi karyawan KAI. Kenzie kecil ini sangaatt bangga, semoga Kakak jadi karyawan yang jujur, berkah dunia akhirat. Jangaan berhenti jajanin akuu yaa, hehehe hidupp kopi! Semoga cepet dapet jodohh, biar ga jadi mba mba kecil teruzz, biar jadi ibu ibuu.`,
     surat: `Halo, Kak Kenaya!
 
 Aku sengaja membuat website ini sedikit rumit, lho. Soalnya, kalau ngomong langsung kayaknya nggak akan ada habisnya. Pasti ujung-ujungnya malah ketawa terus, sampai lupa mau ngomong apa. Wkwk.
@@ -105,16 +103,14 @@ Jangan berubah jadi orang lain, cukup terus bertumbuh menjadi versi terbaik dari
 
 Byenyeee, Kak Kenaya! ❤️`,
     harapan: `Semoga tangan Kakak yang suka berbagi itu selalu diisi lagi sama Allah, berkali-kali lipat. Dan suatu hari, gantian aku yang traktir Kakak.`,
-    formulir: "",    // tautan panjang Google Forms
+    formulir: "https://docs.google.com/forms/d/e/1FAIpQLSd35_xe1T1u3-2YkMjmH6VoDKZKgDWDzzG2GSsUzqbuBpgymw/viewform",    // tautan panjang Google Forms
     kode: []         // opsional: ["entry.111","entry.222"]
   },
   khansa: {
     nama: "Khansa",
     foto: "khansa.jpg",
-    keterangan: "Kakak keduaku, teman tumbuh dari dulu",
-    kenangan: `Kita tumbuh di rumah yang sama, sama Ayah dan Bunda yang sama. Hari-hari yang dulu terasa biasa banget, sekarang ternyata bisa dikangenin.
-
-Waktu jalan cepat, Kak. Makanya aku mau simpan cerita ini, sebelum kita sama-sama sibuk.`,
+    keterangan: "",
+    kenangan: `Ni waktu elo pertama make up kayanyaa, alhamdulillah sekarang bisa PKL di salon baguusss, semoga habis PKL langsung diterima kerjaa sesuai impian Kakakk. Sehat sehat donatur donatur aku, semoga selalu berkaahh. Sekarang udah besar, semakin sayang kakak adiknya, terutama orang tua. Ditunggu kepulangannya, Kakak monyettt.`,
     surat: `Selamat Tahun Baru, Kak Khansa!
 
 Aku sebagai adik Kakak, selalu mendoakan yang terbaik untuk Kakak. Di tahun yang baru ini, semoga segala hal baik selalu datang menghampiri Kakak, dan semoga apa pun yang sedang Kakak perjuangkan bisa menemukan jalan terbaiknya.
@@ -135,11 +131,11 @@ Semoga kita masih diberi banyak waktu untuk menciptakan cerita-cerita baru bersa
 
 Byebyeee, Kak Khansa! ❤️`,
     harapan: `Semoga Kakak selalu kuat, tapi nggak harus pura-pura kuat terus. Kalau capek, ingat ada rumah buat pulang.`,
-    formulir: "",
+    formulir: "https://docs.google.com/forms/d/e/1FAIpQLSd35_xe1T1u3-2YkMjmH6VoDKZKgDWDzzG2GSsUzqbuBpgymw/viewform",
     kode: []
   }
 };
-const GAMBAR_QR = "";   // contoh: "gopay.jpg"
+const GAMBAR_QR = "qris.jpg";   // contoh: "gopay.jpg"
 /* ===================================== */
 
 /* ========= GANTI LAGU DI SINI =========
@@ -227,7 +223,7 @@ jeda.addEventListener("click", () => {
 let kakak = null, nomor = 1;
 const wadah = $("#lanjutan");
 const tombol = (t = "Lanjut") => `<button type="button" class="lebar" data-aksi="lanjut">${t}</button>`;
-const TANYA = ["Apa harapan kakak untuk diri sendiri di tahun 2027?", "Apa harapan kakak untuk adik kecilnya di masa depan?"];
+const TANYA = ["Apa harapan kakak untuk diri sendiri di tahun 2027?", "Apa harapan kakak untuk adik Kenzie di masa depan?"];
 const JAWAB = [
   ["Penting banget, tanpa kakak adik bingung", "Nah, itu tahu. Siapa lagi yang mau adik repotin?"],
   ["Lumayan, asal adik nggak nyebelin", "Waduh. Berarti pentingnya cuma pas adik lagi tidur, ya?"],
